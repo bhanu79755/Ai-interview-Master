@@ -1,0 +1,7 @@
+{
+  "name": " AI Interview Coach",
+  "description": "An AI-powered app to practice your interview skills.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
