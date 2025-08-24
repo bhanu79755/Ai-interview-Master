@@ -310,6 +310,13 @@ const App = () => {
             };
 
             recognition.current.onerror = (event: SpeechRecognitionErrorEvent) => {
+                // The 'no-speech' error is a common case when the user doesn't speak.
+                // We let the onend handler provide a more user-friendly message for this.
+                if (event.error === 'no-speech') {
+                    console.warn("Speech recognition: no speech detected.");
+                    return;
+                }
+                
                 console.error("Speech recognition error:", event.error);
                 setStatus(`Error in speech recognition: ${event.error}`);
                 setIsRecording(false);
